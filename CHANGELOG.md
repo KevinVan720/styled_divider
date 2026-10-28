@@ -21,3 +21,13 @@ Roll back the case for solid line style.
 ## [1.0.5] - 05.12.2023
 
 Update dependency.
+
+## [1.0.6] - 10.28.2026
+
+- `indent` and `endIndent` of `StyledDivider` now follow the text direction, like `Divider`: in right-to-left text, `indent` is on the right.
+- Solid lines use `DividerThemeData.radius`, like `Divider`.
+- Allow `dotted_decoration` 3.x.
+- Require Dart 3.6 and Flutter 3.27.
+- Add API documentation and tests.
+- Remove unused platform folders from the package.
+- Material 3 defaults are unchanged (a 0.0 thickness, and `ThemeData.dividerColor` for the dotted, dashed and dash-dotted styles). Defaults matching Flutter's `Divider` may come in a future minor release.
