@@ -1,7 +1,7 @@
 import 'dart:ui' show PathMetric;
 
 import 'package:dotted_decoration/dotted_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:styled_divider/styled_divider.dart';
 
@@ -103,7 +103,9 @@ BoxDecoration solidHorizontal(
 }) {
   return BoxDecoration(
     borderRadius: radius,
-    border: Border(bottom: BorderSide(color: color, width: width)),
+    border: Border(
+      bottom: BorderSide(color: color, width: width),
+    ),
   );
 }
 
@@ -115,7 +117,9 @@ BoxDecoration solidVertical(
 }) {
   return BoxDecoration(
     borderRadius: radius,
-    border: Border(left: BorderSide(color: color, width: width)),
+    border: Border(
+      left: BorderSide(color: color, width: width),
+    ),
   );
 }
 
@@ -152,22 +156,18 @@ typedef Dash = ({Offset start, double length});
   Paint? paint;
   expect(
     tester.renderObject(lineOf(find.byType(T))),
-    paints
-      ..something((Symbol method, List<dynamic> arguments) {
-        if (method != #drawPath) {
-          return false;
-        }
-        path = arguments[0] as Path;
-        paint = arguments[1] as Paint;
-        return true;
-      }),
+    paints..something((Symbol method, List<dynamic> arguments) {
+      if (method != #drawPath) {
+        return false;
+      }
+      path = arguments[0] as Path;
+      paint = arguments[1] as Paint;
+      return true;
+    }),
   );
   final List<Dash> dashes = <Dash>[
     for (final PathMetric metric in path!.computeMetrics())
-      (
-        start: metric.getTangentForOffset(0)!.position,
-        length: metric.length,
-      ),
+      (start: metric.getTangentForOffset(0)!.position, length: metric.length),
   ];
   return (dashes: dashes, paint: paint!);
 }

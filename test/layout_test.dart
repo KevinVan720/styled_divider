@@ -1,7 +1,7 @@
 // Layout in flex widgets and with extreme sizes: the dividers must never throw
 // and must take the same space as Flutter's Divider and VerticalDivider.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:styled_divider/styled_divider.dart';
 
@@ -10,99 +10,105 @@ import 'test_utils.dart';
 void main() {
   group('extreme sizes do not throw', () {
     final List<
-        ({
-          String name,
-          double hostExtent,
-          double? extent,
-          double? thickness,
-          double? indent,
-          double? endIndent
-        })> cases = <({
-      String name,
-      double hostExtent,
-      double? extent,
-      double? thickness,
-      double? indent,
-      double? endIndent
-    })>[
-      (
-        name: 'all zero',
-        hostExtent: 200,
-        extent: 0,
-        thickness: 0,
-        indent: 0,
-        endIndent: 0
-      ),
-      (
-        name: 'thickness larger than extent',
-        hostExtent: 200,
-        extent: 0,
-        thickness: 4,
-        indent: null,
-        endIndent: null
-      ),
-      (
-        name: 'much thicker than extent',
-        hostExtent: 200,
-        extent: 5,
-        thickness: 12,
-        indent: null,
-        endIndent: null
-      ),
-      (
-        name: 'very small values',
-        hostExtent: 200,
-        extent: 0.5,
-        thickness: 0.01,
-        indent: 0.1,
-        endIndent: 0.1
-      ),
-      (
-        name: 'indents larger than the line',
-        hostExtent: 200,
-        extent: null,
-        thickness: 2,
-        indent: 150,
-        endIndent: 150
-      ),
-      (
-        name: 'zero host',
-        hostExtent: 0,
-        extent: null,
-        thickness: 2,
-        indent: null,
-        endIndent: null
-      ),
-      (
-        name: 'one pixel host',
-        hostExtent: 1,
-        extent: 1,
-        thickness: 1,
-        indent: null,
-        endIndent: null
-      ),
-      (
-        name: 'very thick',
-        hostExtent: 10,
-        extent: null,
-        thickness: 1000,
-        indent: null,
-        endIndent: null
-      ),
-      (
-        name: 'long line',
-        hostExtent: 100000,
-        extent: null,
-        thickness: 0,
-        indent: null,
-        endIndent: null
-      ),
-    ];
+      ({
+        String name,
+        double hostExtent,
+        double? extent,
+        double? thickness,
+        double? indent,
+        double? endIndent,
+      })
+    >
+    cases =
+        <
+          ({
+            String name,
+            double hostExtent,
+            double? extent,
+            double? thickness,
+            double? indent,
+            double? endIndent,
+          })
+        >[
+          (
+            name: 'all zero',
+            hostExtent: 200,
+            extent: 0,
+            thickness: 0,
+            indent: 0,
+            endIndent: 0,
+          ),
+          (
+            name: 'thickness larger than extent',
+            hostExtent: 200,
+            extent: 0,
+            thickness: 4,
+            indent: null,
+            endIndent: null,
+          ),
+          (
+            name: 'much thicker than extent',
+            hostExtent: 200,
+            extent: 5,
+            thickness: 12,
+            indent: null,
+            endIndent: null,
+          ),
+          (
+            name: 'very small values',
+            hostExtent: 200,
+            extent: 0.5,
+            thickness: 0.01,
+            indent: 0.1,
+            endIndent: 0.1,
+          ),
+          (
+            name: 'indents larger than the line',
+            hostExtent: 200,
+            extent: null,
+            thickness: 2,
+            indent: 150,
+            endIndent: 150,
+          ),
+          (
+            name: 'zero host',
+            hostExtent: 0,
+            extent: null,
+            thickness: 2,
+            indent: null,
+            endIndent: null,
+          ),
+          (
+            name: 'one pixel host',
+            hostExtent: 1,
+            extent: 1,
+            thickness: 1,
+            indent: null,
+            endIndent: null,
+          ),
+          (
+            name: 'very thick',
+            hostExtent: 10,
+            extent: null,
+            thickness: 1000,
+            indent: null,
+            endIndent: null,
+          ),
+          (
+            name: 'long line',
+            hostExtent: 100000,
+            extent: null,
+            thickness: 0,
+            indent: null,
+            endIndent: null,
+          ),
+        ];
 
     for (final ThemeData theme in <ThemeData>[m2Theme, m3Theme]) {
       for (final c in cases) {
-        testWidgets('${c.name} (M${theme.useMaterial3 ? 3 : 2})',
-            (WidgetTester tester) async {
+        testWidgets('${c.name} (M${theme.useMaterial3 ? 3 : 2})', (
+          WidgetTester tester,
+        ) async {
           for (final DividerLineStyle style in DividerLineStyle.values) {
             await tester.pumpWidget(
               themed(
@@ -162,8 +168,9 @@ void main() {
 
   group('in flex widgets', () {
     for (final DividerLineStyle style in DividerLineStyle.values) {
-      testWidgets('$style StyledDivider in a Column fills the width',
-          (WidgetTester tester) async {
+      testWidgets('$style StyledDivider in a Column fills the width', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           themed(
             Column(
@@ -176,15 +183,18 @@ void main() {
           ),
         );
         expect(tester.takeException(), isNull);
-        expect(dividerRect<StyledDivider>(tester),
-            const Rect.fromLTWH(0, 10, 800, 16));
+        expect(
+          dividerRect<StyledDivider>(tester),
+          const Rect.fromLTWH(0, 10, 800, 16),
+        );
         final Rect line = lineRect<StyledDivider>(tester);
         expect(line.left, 8);
         expect(line.right, 792);
       });
 
-      testWidgets('$style StyledDivider in a Row behaves like Divider',
-          (WidgetTester tester) async {
+      testWidgets('$style StyledDivider in a Row behaves like Divider', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           themed(
             Center(
@@ -201,15 +211,20 @@ void main() {
         expect(tester.takeException(), isNull);
         // Unbounded width: zero wide, like Divider.
         expect(tester.getSize(find.byType(Divider)), const Size(0, 16));
-        expect(tester.getSize(find.byType(StyledDivider).first),
-            const Size(0, 16));
+        expect(
+          tester.getSize(find.byType(StyledDivider).first),
+          const Size(0, 16),
+        );
         // Expanded: fills the rest of the row.
-        expect(tester.getSize(find.byType(StyledDivider).last),
-            const Size(800, 16));
+        expect(
+          tester.getSize(find.byType(StyledDivider).last),
+          const Size(800, 16),
+        );
       });
 
-      testWidgets('$style StyledVerticalDivider in a Row fills the height',
-          (WidgetTester tester) async {
+      testWidgets('$style StyledVerticalDivider in a Row fills the height', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           themed(
             Align(
@@ -220,7 +235,10 @@ void main() {
                   children: <Widget>[
                     const SizedBox(width: 10),
                     StyledVerticalDivider(
-                        lineStyle: style, indent: 5, endIndent: 5),
+                      lineStyle: style,
+                      indent: 5,
+                      endIndent: 5,
+                    ),
                     const SizedBox(width: 10),
                   ],
                 ),
@@ -239,31 +257,40 @@ void main() {
       });
 
       testWidgets(
-          '$style StyledVerticalDivider in a Column behaves like VerticalDivider',
-          (WidgetTester tester) async {
-        await tester.pumpWidget(
-          themed(
-            Center(
-              child: Column(
-                children: <Widget>[
-                  const VerticalDivider(),
-                  StyledVerticalDivider(lineStyle: style),
-                  Expanded(child: StyledVerticalDivider(lineStyle: style)),
-                ],
+        '$style StyledVerticalDivider in a Column behaves like VerticalDivider',
+        (WidgetTester tester) async {
+          await tester.pumpWidget(
+            themed(
+              Center(
+                child: Column(
+                  children: <Widget>[
+                    const VerticalDivider(),
+                    StyledVerticalDivider(lineStyle: style),
+                    Expanded(child: StyledVerticalDivider(lineStyle: style)),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-        expect(tester.takeException(), isNull);
-        expect(tester.getSize(find.byType(VerticalDivider)), const Size(16, 0));
-        expect(tester.getSize(find.byType(StyledVerticalDivider).first),
-            const Size(16, 0));
-        expect(tester.getSize(find.byType(StyledVerticalDivider).last),
-            const Size(16, 600));
-      });
+          );
+          expect(tester.takeException(), isNull);
+          expect(
+            tester.getSize(find.byType(VerticalDivider)),
+            const Size(16, 0),
+          );
+          expect(
+            tester.getSize(find.byType(StyledVerticalDivider).first),
+            const Size(16, 0),
+          );
+          expect(
+            tester.getSize(find.byType(StyledVerticalDivider).last),
+            const Size(16, 600),
+          );
+        },
+      );
 
-      testWidgets('$style StyledVerticalDivider in an IntrinsicHeight row',
-          (WidgetTester tester) async {
+      testWidgets('$style StyledVerticalDivider in an IntrinsicHeight row', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           themed(
             Align(
@@ -281,12 +308,15 @@ void main() {
           ),
         );
         expect(tester.takeException(), isNull);
-        expect(tester.getSize(find.byType(StyledVerticalDivider)),
-            const Size(16, 40));
+        expect(
+          tester.getSize(find.byType(StyledVerticalDivider)),
+          const Size(16, 40),
+        );
       });
 
-      testWidgets('$style StyledDivider in an IntrinsicWidth column',
-          (WidgetTester tester) async {
+      testWidgets('$style StyledDivider in an IntrinsicWidth column', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           themed(
             Align(
@@ -338,10 +368,14 @@ void main() {
           ),
         );
         expect(tester.takeException(), isNull);
-        expect(tester.getSize(find.byType(StyledDivider).first),
-            const Size(800, 16));
-        expect(tester.getSize(find.byType(StyledVerticalDivider).first),
-            const Size(16, 50));
+        expect(
+          tester.getSize(find.byType(StyledDivider).first),
+          const Size(800, 16),
+        );
+        expect(
+          tester.getSize(find.byType(StyledVerticalDivider).first),
+          const Size(16, 50),
+        );
       });
     }
   });
@@ -357,7 +391,8 @@ void main() {
             children: <Widget>[
               StyledDivider(lineStyle: style, thickness: 2),
               Expanded(
-                  child: StyledVerticalDivider(lineStyle: style, thickness: 2)),
+                child: StyledVerticalDivider(lineStyle: style, thickness: 2),
+              ),
             ],
           ),
         ),

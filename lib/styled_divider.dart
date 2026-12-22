@@ -5,7 +5,7 @@
 /// the same theme ([DividerTheme]) as Flutter's [Divider] and
 /// [VerticalDivider], plus a [DividerLineStyle].
 ///
-/// @docImport 'package:flutter/material.dart';
+/// @docImport 'package:material_ui/material_ui.dart';
 library;
 
 export 'src/divider_line_style.dart';

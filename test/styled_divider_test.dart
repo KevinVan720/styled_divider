@@ -1,5 +1,5 @@
 import 'package:dotted_decoration/dotted_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:styled_divider/styled_divider.dart';
 
@@ -33,10 +33,14 @@ void main() {
         hostHorizontal(const StyledDivider(), theme: m2Theme),
       );
 
-      expect(dividerRect<StyledDivider>(tester),
-          const Rect.fromLTWH(0, 0, 200, 16));
       expect(
-          lineRect<StyledDivider>(tester), const Rect.fromLTWH(0, 8, 200, 0));
+        dividerRect<StyledDivider>(tester),
+        const Rect.fromLTWH(0, 0, 200, 16),
+      );
+      expect(
+        lineRect<StyledDivider>(tester),
+        const Rect.fromLTWH(0, 8, 200, 0),
+      );
       expect(
         lineDecoration<StyledDivider>(tester),
         solidHorizontal(m2Theme.dividerColor, 0),
@@ -49,10 +53,14 @@ void main() {
           hostHorizontal(StyledDivider(lineStyle: style), theme: m2Theme),
         );
 
-        expect(dividerRect<StyledDivider>(tester),
-            const Rect.fromLTWH(0, 0, 200, 16));
         expect(
-            lineRect<StyledDivider>(tester), const Rect.fromLTWH(0, 8, 200, 0));
+          dividerRect<StyledDivider>(tester),
+          const Rect.fromLTWH(0, 0, 200, 16),
+        );
+        expect(
+          lineRect<StyledDivider>(tester),
+          const Rect.fromLTWH(0, 8, 200, 0),
+        );
         expect(
           lineDecoration<StyledDivider>(tester),
           isDottedLine(
@@ -72,12 +80,16 @@ void main() {
         hostHorizontal(const StyledDivider(), theme: m3Theme),
       );
 
-      expect(dividerRect<StyledDivider>(tester),
-          const Rect.fromLTWH(0, 0, 200, 16));
+      expect(
+        dividerRect<StyledDivider>(tester),
+        const Rect.fromLTWH(0, 0, 200, 16),
+      );
       // Unlike Divider (1.0), a hairline in Material 3 too, in Divider's
       // Material 3 color.
       expect(
-          lineRect<StyledDivider>(tester), const Rect.fromLTWH(0, 8, 200, 0));
+        lineRect<StyledDivider>(tester),
+        const Rect.fromLTWH(0, 8, 200, 0),
+      );
       expect(
         lineDecoration<StyledDivider>(tester),
         solidHorizontal(m3Theme.colorScheme.outlineVariant, 0),
@@ -90,10 +102,14 @@ void main() {
           hostHorizontal(StyledDivider(lineStyle: style), theme: m3Theme),
         );
 
-        expect(dividerRect<StyledDivider>(tester),
-            const Rect.fromLTWH(0, 0, 200, 16));
         expect(
-            lineRect<StyledDivider>(tester), const Rect.fromLTWH(0, 8, 200, 0));
+          dividerRect<StyledDivider>(tester),
+          const Rect.fromLTWH(0, 0, 200, 16),
+        );
+        expect(
+          lineRect<StyledDivider>(tester),
+          const Rect.fromLTWH(0, 8, 200, 0),
+        );
         expect(
           lineDecoration<StyledDivider>(tester),
           isDottedLine(
@@ -110,8 +126,9 @@ void main() {
     }
   });
 
-  testWidgets('works without a MaterialApp or Theme',
-      (WidgetTester tester) async {
+  testWidgets('works without a MaterialApp or Theme', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       const Directionality(
         textDirection: TextDirection.ltr,
@@ -125,11 +142,14 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(
-        tester.getSize(find.byType(StyledDivider).first), const Size(800, 16));
+      tester.getSize(find.byType(StyledDivider).first),
+      const Size(800, 16),
+    );
   });
 
-  testWidgets('works without a Directionality (indent on the left)',
-      (WidgetTester tester) async {
+  testWidgets('works without a Directionality (indent on the left)', (
+    WidgetTester tester,
+  ) async {
     for (final DividerLineStyle style in DividerLineStyle.values) {
       await tester.pumpWidget(
         Align(
@@ -162,7 +182,9 @@ void main() {
     );
     final ThemeData theme = Theme.of(tester.element(find.byType(Column)));
     expect(
-        tester.getSize(find.byType(StyledDivider).first), const Size(800, 16));
+      tester.getSize(find.byType(StyledDivider).first),
+      const Size(800, 16),
+    );
     expect(
       tester
           .widget<DecoratedBox>(lineOf(find.byType(StyledDivider).first))
@@ -183,20 +205,27 @@ void main() {
   });
 
   group('explicit values', () {
-    testWidgets('solid height, thickness and color',
-        (WidgetTester tester) async {
+    testWidgets('solid height, thickness and color', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         hostHorizontal(
           const StyledDivider(height: 30, thickness: 4, color: Colors.green),
         ),
       );
 
-      expect(dividerRect<StyledDivider>(tester),
-          const Rect.fromLTWH(0, 0, 200, 30));
       expect(
-          lineRect<StyledDivider>(tester), const Rect.fromLTWH(0, 13, 200, 4));
-      expect(lineDecoration<StyledDivider>(tester),
-          solidHorizontal(Colors.green, 4));
+        dividerRect<StyledDivider>(tester),
+        const Rect.fromLTWH(0, 0, 200, 30),
+      );
+      expect(
+        lineRect<StyledDivider>(tester),
+        const Rect.fromLTWH(0, 13, 200, 4),
+      );
+      expect(
+        lineDecoration<StyledDivider>(tester),
+        solidHorizontal(Colors.green, 4),
+      );
       expect(
         tester.renderObject(lineOf(find.byType(StyledDivider))),
         paints..path(color: Colors.green),
@@ -204,8 +233,9 @@ void main() {
     });
 
     for (final DividerLineStyle style in patternedStyles) {
-      testWidgets('$style height, thickness and color',
-          (WidgetTester tester) async {
+      testWidgets('$style height, thickness and color', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           hostHorizontal(
             StyledDivider(
@@ -217,12 +247,16 @@ void main() {
           ),
         );
 
-        expect(dividerRect<StyledDivider>(tester),
-            const Rect.fromLTWH(0, 0, 200, 30));
+        expect(
+          dividerRect<StyledDivider>(tester),
+          const Rect.fromLTWH(0, 0, 200, 30),
+        );
         // The box is half as thick as the line, and the line is stroked along
         // its bottom edge, so that the stroke is centered in the divider.
-        expect(lineRect<StyledDivider>(tester),
-            const Rect.fromLTWH(0, 13, 200, 2));
+        expect(
+          lineRect<StyledDivider>(tester),
+          const Rect.fromLTWH(0, 13, 200, 2),
+        );
         expect(
           lineDecoration<StyledDivider>(tester),
           isDottedLine(
@@ -233,8 +267,9 @@ void main() {
           ),
         );
 
-        final (:List<Dash> dashes, :Paint paint) =
-            paintedDashes<StyledDivider>(tester);
+        final (:List<Dash> dashes, :Paint paint) = paintedDashes<StyledDivider>(
+          tester,
+        );
         expect(paint.color, isSameColorAs(Colors.green));
         expect(paint.strokeWidth, 4);
         expect(paint.style, PaintingStyle.stroke);
@@ -247,12 +282,15 @@ void main() {
       });
     }
 
-    testWidgets('fractional thickness rounds the dash lengths',
-        (WidgetTester tester) async {
+    testWidgets('fractional thickness rounds the dash lengths', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         hostHorizontal(
           const StyledDivider(
-              thickness: 1.5, lineStyle: DividerLineStyle.dashed),
+            thickness: 1.5,
+            lineStyle: DividerLineStyle.dashed,
+          ),
         ),
       );
       expect(
@@ -261,13 +299,16 @@ void main() {
       );
     });
 
-    testWidgets('thin lines use a dash unit of at least 1',
-        (WidgetTester tester) async {
+    testWidgets('thin lines use a dash unit of at least 1', (
+      WidgetTester tester,
+    ) async {
       for (final double thickness in <double>[0, 0.2, 0.5, 1]) {
         await tester.pumpWidget(
           hostHorizontal(
             StyledDivider(
-                thickness: thickness, lineStyle: DividerLineStyle.dashdotted),
+              thickness: thickness,
+              lineStyle: DividerLineStyle.dashdotted,
+            ),
           ),
         );
         expect(
@@ -288,14 +329,26 @@ void main() {
       );
       final List<Dash> dashes = paintedDashes<StyledDivider>(tester).dashes;
       // Dashes of 10 separated by gaps of 4; the last dash is cut at the end.
-      expect(
-        dashes.map((Dash d) => d.start.dx),
-        <double>[0, 14, 28, 42, 56, 70, 84, 98],
-      );
-      expect(
-        dashes.map((Dash d) => d.length),
-        <double>[10, 10, 10, 10, 10, 10, 10, 2],
-      );
+      expect(dashes.map((Dash d) => d.start.dx), <double>[
+        0,
+        14,
+        28,
+        42,
+        56,
+        70,
+        84,
+        98,
+      ]);
+      expect(dashes.map((Dash d) => d.length), <double>[
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        2,
+      ]);
     });
 
     testWidgets('dotted', (WidgetTester tester) async {
@@ -314,7 +367,9 @@ void main() {
       await tester.pumpWidget(
         hostHorizontal(
           const StyledDivider(
-              thickness: 1, lineStyle: DividerLineStyle.dashdotted),
+            thickness: 1,
+            lineStyle: DividerLineStyle.dashdotted,
+          ),
           width: 12,
         ),
       );
@@ -330,8 +385,9 @@ void main() {
           width: 10,
         ),
       );
-      final (:List<Dash> dashes, :Paint paint) =
-          paintedDashes<StyledDivider>(tester);
+      final (:List<Dash> dashes, :Paint paint) = paintedDashes<StyledDivider>(
+        tester,
+      );
       expect(paint.strokeWidth, 0);
       expect(dashes.map((Dash d) => d.start.dx), <double>[0, 2, 4, 6, 8]);
       expect(dashes.map((Dash d) => d.length), <double>[1, 1, 1, 1, 1]);
@@ -350,7 +406,9 @@ void main() {
         ),
       );
       expect(
-          lineRect<StyledDivider>(tester), const Rect.fromLTRB(30, 7, 80, 8));
+        lineRect<StyledDivider>(tester),
+        const Rect.fromLTRB(30, 7, 80, 8),
+      );
       final List<Dash> dashes = paintedDashes<StyledDivider>(tester).dashes;
       expect(dashes.map((Dash d) => d.start.dx), <double>[0, 14, 28, 42]);
       expect(dashes.map((Dash d) => d.length), <double>[10, 10, 10, 8]);
@@ -363,7 +421,11 @@ void main() {
         await tester.pumpWidget(
           hostHorizontal(
             StyledDivider(
-                lineStyle: style, thickness: 2, indent: 10, endIndent: 30),
+              lineStyle: style,
+              thickness: 2,
+              indent: 10,
+              endIndent: 30,
+            ),
           ),
         );
         final Rect rect = lineRect<StyledDivider>(tester);
@@ -375,7 +437,11 @@ void main() {
         await tester.pumpWidget(
           hostHorizontal(
             StyledDivider(
-                lineStyle: style, thickness: 2, indent: 10, endIndent: 30),
+              lineStyle: style,
+              thickness: 2,
+              indent: 10,
+              endIndent: 30,
+            ),
             textDirection: TextDirection.rtl,
           ),
         );
@@ -399,8 +465,9 @@ void main() {
     for (final ThemeData base in <ThemeData>[m2Theme, m3Theme]) {
       final String m = base.useMaterial3 ? 'M3' : 'M2';
 
-      testWidgets('$m ThemeData.dividerTheme is used by every style',
-          (WidgetTester tester) async {
+      testWidgets('$m ThemeData.dividerTheme is used by every style', (
+        WidgetTester tester,
+      ) async {
         for (final DividerLineStyle style in DividerLineStyle.values) {
           await tester.pumpWidget(
             hostHorizontal(
@@ -433,14 +500,18 @@ void main() {
         }
       });
 
-      testWidgets('$m DividerTheme overrides ThemeData.dividerTheme',
-          (WidgetTester tester) async {
+      testWidgets('$m DividerTheme overrides ThemeData.dividerTheme', (
+        WidgetTester tester,
+      ) async {
         for (final DividerLineStyle style in DividerLineStyle.values) {
           await tester.pumpWidget(
             hostHorizontal(
               DividerTheme(
                 data: const DividerThemeData(
-                    space: 20, color: Colors.blue, indent: 1),
+                  space: 20,
+                  color: Colors.blue,
+                  indent: 1,
+                ),
                 child: StyledDivider(lineStyle: style, thickness: 2),
               ),
               theme: base.copyWith(dividerTheme: dividerTheme),
@@ -460,8 +531,9 @@ void main() {
         }
       });
 
-      testWidgets('$m widget values override the theme',
-          (WidgetTester tester) async {
+      testWidgets('$m widget values override the theme', (
+        WidgetTester tester,
+      ) async {
         for (final DividerLineStyle style in DividerLineStyle.values) {
           await tester.pumpWidget(
             hostHorizontal(
@@ -492,8 +564,9 @@ void main() {
       });
     }
 
-    testWidgets('M2 ThemeData.dividerColor is used by every style',
-        (WidgetTester tester) async {
+    testWidgets('M2 ThemeData.dividerColor is used by every style', (
+      WidgetTester tester,
+    ) async {
       for (final DividerLineStyle style in DividerLineStyle.values) {
         await tester.pumpWidget(
           hostHorizontal(
@@ -511,32 +584,40 @@ void main() {
     });
 
     testWidgets(
-        'M3: solid uses ColorScheme.outlineVariant, patterned styles use '
-        'ThemeData.dividerColor', (WidgetTester tester) async {
-      final ThemeData theme =
-          ThemeData(useMaterial3: true, dividerColor: Colors.purple);
-      for (final DividerLineStyle style in DividerLineStyle.values) {
-        await tester.pumpWidget(
-          hostHorizontal(StyledDivider(lineStyle: style), theme: theme),
+      'M3: solid uses ColorScheme.outlineVariant, patterned styles use '
+      'ThemeData.dividerColor',
+      (WidgetTester tester) async {
+        final ThemeData theme = ThemeData(
+          useMaterial3: true,
+          dividerColor: Colors.purple,
         );
-        final Decoration decoration = lineDecoration<StyledDivider>(tester);
-        if (style == DividerLineStyle.solid) {
-          expect(
-              decoration, solidHorizontal(theme.colorScheme.outlineVariant, 0));
-        } else {
-          expect((decoration as DottedDecoration).color, Colors.purple);
+        for (final DividerLineStyle style in DividerLineStyle.values) {
+          await tester.pumpWidget(
+            hostHorizontal(StyledDivider(lineStyle: style), theme: theme),
+          );
+          final Decoration decoration = lineDecoration<StyledDivider>(tester);
+          if (style == DividerLineStyle.solid) {
+            expect(
+              decoration,
+              solidHorizontal(theme.colorScheme.outlineVariant, 0),
+            );
+          } else {
+            expect((decoration as DottedDecoration).color, Colors.purple);
+          }
         }
-      }
-    });
+      },
+    );
 
-    testWidgets('DividerThemeData.radius is used by the solid style',
-        (WidgetTester tester) async {
+    testWidgets('DividerThemeData.radius is used by the solid style', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         hostHorizontal(
           const StyledDivider(thickness: 4),
           theme: m3Theme.copyWith(
             dividerTheme: const DividerThemeData(
-                radius: BorderRadius.all(Radius.circular(2))),
+              radius: BorderRadius.all(Radius.circular(2)),
+            ),
           ),
         ),
       );
@@ -550,14 +631,16 @@ void main() {
       );
     });
 
-    testWidgets('DividerThemeData.radius does not break hairlines',
-        (WidgetTester tester) async {
+    testWidgets('DividerThemeData.radius does not break hairlines', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         hostHorizontal(
           const StyledDivider(thickness: 0),
           theme: m3Theme.copyWith(
             dividerTheme: const DividerThemeData(
-                radius: BorderRadius.all(Radius.circular(2))),
+              radius: BorderRadius.all(Radius.circular(2)),
+            ),
           ),
         ),
       );
@@ -568,23 +651,27 @@ void main() {
       );
     });
 
-    testWidgets('DividerThemeData.radius is ignored by patterned styles',
-        (WidgetTester tester) async {
+    testWidgets('DividerThemeData.radius is ignored by patterned styles', (
+      WidgetTester tester,
+    ) async {
       for (final DividerLineStyle style in patternedStyles) {
         await tester.pumpWidget(
           hostHorizontal(
             StyledDivider(thickness: 4, lineStyle: style),
             theme: m3Theme.copyWith(
               dividerTheme: const DividerThemeData(
-                  radius: BorderRadius.all(Radius.circular(2))),
+                radius: BorderRadius.all(Radius.circular(2)),
+              ),
             ),
           ),
         );
         expect(tester.takeException(), isNull);
         expect(
-            (lineDecoration<StyledDivider>(tester) as DottedDecoration)
-                .borderRadius,
-            isNull);
+          (lineDecoration<StyledDivider>(
+            tester,
+          ) as DottedDecoration).borderRadius,
+          isNull,
+        );
       }
     });
 
@@ -597,8 +684,10 @@ void main() {
           hostHorizontal(
             StyledDivider(lineStyle: style),
             theme: m2Theme.copyWith(
-              dividerTheme:
-                  const DividerThemeData(color: Colors.orange, thickness: 2),
+              dividerTheme: const DividerThemeData(
+                color: Colors.orange,
+                thickness: 2,
+              ),
             ),
           ),
         );

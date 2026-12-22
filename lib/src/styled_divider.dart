@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:dotted_decoration/dotted_decoration.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'divider_line_style.dart';
 
@@ -51,10 +51,10 @@ class StyledDivider extends StatelessWidget {
     this.endIndent,
     this.color,
     this.lineStyle = DividerLineStyle.solid,
-  })  : assert(height == null || height >= 0.0),
-        assert(thickness == null || thickness >= 0.0),
-        assert(indent == null || indent >= 0.0),
-        assert(endIndent == null || endIndent >= 0.0);
+  }) : assert(height == null || height >= 0.0),
+       assert(thickness == null || thickness >= 0.0),
+       assert(indent == null || indent >= 0.0),
+       assert(endIndent == null || endIndent >= 0.0);
 
   /// The divider's height extent.
   ///
@@ -171,10 +171,10 @@ class StyledVerticalDivider extends StatelessWidget {
     this.endIndent,
     this.color,
     this.lineStyle = DividerLineStyle.solid,
-  })  : assert(width == null || width >= 0.0),
-        assert(thickness == null || thickness >= 0.0),
-        assert(indent == null || indent >= 0.0),
-        assert(endIndent == null || endIndent >= 0.0);
+  }) : assert(width == null || width >= 0.0),
+       assert(thickness == null || thickness >= 0.0),
+       assert(indent == null || indent >= 0.0),
+       assert(endIndent == null || endIndent >= 0.0);
 
   /// The divider's width.
   ///
@@ -304,7 +304,8 @@ Widget _buildDivider(
     line = Container(
       width: horizontal ? null : half,
       height: horizontal ? half : null,
-      margin: indents +
+      margin:
+          indents +
           (horizontal
               ? EdgeInsets.only(bottom: half)
               : EdgeInsets.only(left: half)),
