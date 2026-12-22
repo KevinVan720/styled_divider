@@ -2,6 +2,16 @@
 
 Divider widgets with different line styles: solid, dotted, dashed and dash-dotted.
 
+## Which version to use
+
+| Your app imports | Version |
+| --- | --- |
+| `package:material_ui/material_ui.dart` (Flutter 3.47 or later) | `styled_divider: ^2.0.0` |
+| `package:flutter/material.dart` | `styled_divider: ^1.0.6` |
+
+The two libraries have separate themes, so with the wrong version the dividers do not use the theme
+of your app.
+
 ## Getting Started
 
 Use the `StyledDivider` and `StyledVerticalDivider` widgets.
@@ -30,10 +40,7 @@ The interface is exactly like the built-in `Divider` (and `VerticalDivider`) wid
 `lineStyle` parameter (there is no `radius` parameter). Like the built-in dividers, values that are
 not given come from the ambient `DividerTheme` / `ThemeData.dividerTheme`.
 
-The defaults differ from the built-in dividers in Material 3: the default `thickness` is `0.0` (a
-one device pixel hairline, `Divider` uses `1.0`), and the dotted, dashed and dash-dotted styles
-default to `ThemeData.dividerColor` (`ColorScheme.outline`; `Divider` uses
-`ColorScheme.outlineVariant`). Set `thickness` and `color`, or a `DividerTheme`, to match `Divider`.
+The defaults are the same as the ones of the built-in dividers.
 
 Currently, only four line styles are supported:
 - `DividerLineStyle.solid`

@@ -84,15 +84,13 @@ void main() {
         dividerRect<StyledDivider>(tester),
         const Rect.fromLTWH(0, 0, 200, 16),
       );
-      // Unlike Divider (1.0), a hairline in Material 3 too, in Divider's
-      // Material 3 color.
       expect(
         lineRect<StyledDivider>(tester),
-        const Rect.fromLTWH(0, 8, 200, 0),
+        const Rect.fromLTWH(0, 7.5, 200, 1),
       );
       expect(
         lineDecoration<StyledDivider>(tester),
-        solidHorizontal(m3Theme.colorScheme.outlineVariant, 0),
+        solidHorizontal(m3Theme.colorScheme.outlineVariant, 1),
       );
     });
 
@@ -108,20 +106,17 @@ void main() {
         );
         expect(
           lineRect<StyledDivider>(tester),
-          const Rect.fromLTWH(0, 8, 200, 0),
+          const Rect.fromLTWH(0, 7.5, 200, 0.5),
         );
         expect(
           lineDecoration<StyledDivider>(tester),
           isDottedLine(
             linePosition: LinePosition.bottom,
-            // ThemeData.dividerColor (ColorScheme.outline), unlike the solid
-            // style and Divider (ColorScheme.outlineVariant).
-            color: m3Theme.dividerColor,
-            strokeWidth: 0,
+            color: m3Theme.colorScheme.outlineVariant,
+            strokeWidth: 1,
             dash: unitDash[style]!,
           ),
         );
-        expect(m3Theme.dividerColor, m3Theme.colorScheme.outline);
       });
     }
   });
@@ -189,7 +184,7 @@ void main() {
       tester
           .widget<DecoratedBox>(lineOf(find.byType(StyledDivider).first))
           .decoration,
-      solidHorizontal(theme.colorScheme.outlineVariant, 0),
+      solidHorizontal(theme.colorScheme.outlineVariant, 1),
     );
     expect(
       tester
@@ -197,8 +192,8 @@ void main() {
           .decoration,
       isDottedLine(
         linePosition: LinePosition.bottom,
-        color: theme.dividerColor,
-        strokeWidth: 0,
+        color: theme.colorScheme.outlineVariant,
+        strokeWidth: 1,
         dash: const <int>[1, 1],
       ),
     );
@@ -583,30 +578,31 @@ void main() {
       }
     });
 
-    testWidgets(
-      'M3: solid uses ColorScheme.outlineVariant, patterned styles use '
-      'ThemeData.dividerColor',
-      (WidgetTester tester) async {
-        final ThemeData theme = ThemeData(
-          useMaterial3: true,
-          dividerColor: Colors.purple,
+    testWidgets('M3: ColorScheme.outlineVariant is used by every style', (
+      WidgetTester tester,
+    ) async {
+      final ThemeData theme = ThemeData(
+        useMaterial3: true,
+        dividerColor: Colors.purple,
+      );
+      for (final DividerLineStyle style in DividerLineStyle.values) {
+        await tester.pumpWidget(
+          hostHorizontal(StyledDivider(lineStyle: style), theme: theme),
         );
-        for (final DividerLineStyle style in DividerLineStyle.values) {
-          await tester.pumpWidget(
-            hostHorizontal(StyledDivider(lineStyle: style), theme: theme),
+        final Decoration decoration = lineDecoration<StyledDivider>(tester);
+        if (style == DividerLineStyle.solid) {
+          expect(
+            decoration,
+            solidHorizontal(theme.colorScheme.outlineVariant, 1),
           );
-          final Decoration decoration = lineDecoration<StyledDivider>(tester);
-          if (style == DividerLineStyle.solid) {
-            expect(
-              decoration,
-              solidHorizontal(theme.colorScheme.outlineVariant, 0),
-            );
-          } else {
-            expect((decoration as DottedDecoration).color, Colors.purple);
-          }
+        } else {
+          expect(
+            (decoration as DottedDecoration).color,
+            theme.colorScheme.outlineVariant,
+          );
         }
-      },
-    );
+      }
+    });
 
     testWidgets('DividerThemeData.radius is used by the solid style', (
       WidgetTester tester,

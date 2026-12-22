@@ -31,3 +31,11 @@ Update dependency.
 - Add API documentation and tests.
 - Remove unused platform folders from the package.
 - Material 3 defaults are unchanged (a 0.0 thickness, and `ThemeData.dividerColor` for the dotted, dashed and dash-dotted styles). Defaults matching Flutter's `Divider` may come in a future minor release.
+
+## [2.0.0] - 12.21.2026
+
+Breaking changes:
+
+- Use `package:material_ui` instead of the deprecated `package:flutter/material.dart`. The dividers now follow the `Theme` and `DividerTheme` of apps that use `material_ui`, and not the ones of `package:flutter/material.dart`. If your app has not migrated to `material_ui` yet, keep using 1.0.6.
+- Require Flutter 3.47 and Dart 3.13.
+- The Material 3 defaults now match `Divider`: `thickness` is 1.0 instead of 0.0, and the dotted, dashed and dash-dotted styles use `ColorScheme.outlineVariant` instead of `ThemeData.dividerColor`. To keep the previous look, set `thickness` to 0 and, for these three styles, `color` to `Theme.of(context).dividerColor`.

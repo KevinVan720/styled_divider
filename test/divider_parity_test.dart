@@ -1,7 +1,6 @@
 // Checks that the solid style looks exactly like Flutter's Divider and
-// VerticalDivider given the same (effective) thickness, and that the other
-// styles use the same layout and thickness. The defaults that intentionally
-// differ from Flutter's in Material 3 (kept from 1.0.5) are checked at the end.
+// VerticalDivider given the same arguments, and that the other styles use the
+// same layout, thickness and color.
 
 import 'package:dotted_decoration/dotted_decoration.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,24 +62,14 @@ final Map<String, ThemeData> _themes = <String, ThemeData>{
   ),
 };
 
-/// The thickness StyledDivider uses: unlike Divider (1.0 in Material 3), it
-/// defaults to 0.0 in Material 3 too. Divider is given this thickness
-/// explicitly so that the rest of the parameters can be compared.
-double _styledThickness(ThemeData theme, _Params p) {
-  return p.thickness ?? theme.dividerTheme.thickness ?? 0.0;
-}
-
-/// The default color of the patterned styles: unlike Divider
-/// (ColorScheme.outlineVariant in Material 3), they fall back to
-/// ThemeData.dividerColor in Material 3 too.
-Color _patternedColor(ThemeData theme, _Params p) {
-  return p.color ?? theme.dividerTheme.color ?? theme.dividerColor;
-}
-
 /// Flutter's dividers assert when asked to draw a hairline (a thickness of 0)
 /// with a border radius, so those combinations can't be compared.
 bool _supportedByDivider(ThemeData theme, _Params p) {
-  return theme.dividerTheme.radius == null || _styledThickness(theme, p) > 0;
+  final double thickness =
+      p.thickness ??
+      theme.dividerTheme.thickness ??
+      (theme.useMaterial3 ? 1.0 : 0.0);
+  return theme.dividerTheme.radius == null || thickness > 0;
 }
 
 void main() {
@@ -107,7 +96,7 @@ void main() {
                       Divider(
                         key: dividerKey,
                         height: p.extent,
-                        thickness: _styledThickness(theme.value, p),
+                        thickness: p.thickness,
                         indent: p.indent,
                         endIndent: p.endIndent,
                         color: p.color,
@@ -186,14 +175,7 @@ void main() {
                 tester.widget<DecoratedBox>(styledLine).decoration
                     as DottedDecoration;
             final BorderSide side = (expected.border! as Border).bottom;
-            expect(
-              decoration.color,
-              _patternedColor(theme.value, p),
-              reason: '$p $style',
-            );
-            if (!theme.value.useMaterial3) {
-              expect(decoration.color, side.color, reason: '$p $style');
-            }
+            expect(decoration.color, side.color, reason: '$p $style');
             expect(decoration.strokeWidth, side.width, reason: '$p $style');
             final Rect dottedLine = tester
                 .getRect(styledLine)
@@ -232,7 +214,7 @@ void main() {
                       VerticalDivider(
                         key: dividerKey,
                         width: p.extent,
-                        thickness: _styledThickness(theme.value, p),
+                        thickness: p.thickness,
                         indent: p.indent,
                         endIndent: p.endIndent,
                         color: p.color,
@@ -308,14 +290,7 @@ void main() {
                 tester.widget<DecoratedBox>(styledLine).decoration
                     as DottedDecoration;
             final BorderSide side = (expected.border! as Border).left;
-            expect(
-              decoration.color,
-              _patternedColor(theme.value, p),
-              reason: '$p $style',
-            );
-            if (!theme.value.useMaterial3) {
-              expect(decoration.color, side.color, reason: '$p $style');
-            }
+            expect(decoration.color, side.color, reason: '$p $style');
             expect(decoration.strokeWidth, side.width, reason: '$p $style');
             final Rect dottedLine = tester
                 .getRect(styledLine)
@@ -334,104 +309,4 @@ void main() {
       },
     );
   }
-
-  group('intentional Material 3 differences from Divider (1.0.5 defaults)', () {
-    for (final ThemeData theme in <ThemeData>[
-      m3Theme,
-      ThemeData(useMaterial3: true, brightness: Brightness.dark),
-      ThemeData(colorSchemeSeed: Colors.teal),
-    ]) {
-      final String name = '${theme.brightness} ${theme.colorScheme.primary}';
-
-      testWidgets('StyledDivider ($name)', (WidgetTester tester) async {
-        for (final DividerLineStyle style in DividerLineStyle.values) {
-          await tester.pumpWidget(
-            themed(
-              theme: theme,
-              Column(
-                children: <Widget>[
-                  const Divider(),
-                  StyledDivider(lineStyle: style),
-                ],
-              ),
-            ),
-          );
-          final BoxDecoration dividerDecoration =
-              tester
-                      .widget<DecoratedBox>(lineOf(find.byType(Divider)))
-                      .decoration
-                  as BoxDecoration;
-          final BorderSide dividerSide =
-              (dividerDecoration.border! as Border).bottom;
-          expect(dividerSide.width, 1.0);
-          expect(dividerSide.color, theme.colorScheme.outlineVariant);
-          expect(
-            tester.getSize(find.byType(StyledDivider)),
-            tester.getSize(find.byType(Divider)),
-          );
-          final Decoration decoration = lineDecoration<StyledDivider>(tester);
-          if (style == DividerLineStyle.solid) {
-            // A hairline in Divider's color.
-            expect(
-              decoration,
-              solidHorizontal(theme.colorScheme.outlineVariant, 0),
-            );
-          } else {
-            // A hairline in ThemeData.dividerColor (ColorScheme.outline).
-            final DottedDecoration dotted = decoration as DottedDecoration;
-            expect(dotted.strokeWidth, 0);
-            expect(dotted.color, theme.dividerColor);
-            expect(dotted.color, theme.colorScheme.outline);
-            expect(dotted.color, isNot(dividerSide.color));
-          }
-        }
-      });
-
-      testWidgets('StyledVerticalDivider ($name)', (WidgetTester tester) async {
-        for (final DividerLineStyle style in DividerLineStyle.values) {
-          await tester.pumpWidget(
-            themed(
-              theme: theme,
-              Row(
-                children: <Widget>[
-                  const VerticalDivider(),
-                  StyledVerticalDivider(lineStyle: style),
-                ],
-              ),
-            ),
-          );
-          final BoxDecoration dividerDecoration =
-              tester
-                      .widget<DecoratedBox>(
-                        lineOf(find.byType(VerticalDivider)),
-                      )
-                      .decoration
-                  as BoxDecoration;
-          final BorderSide dividerSide =
-              (dividerDecoration.border! as Border).left;
-          expect(dividerSide.width, 1.0);
-          expect(dividerSide.color, theme.colorScheme.outlineVariant);
-          expect(
-            tester.getSize(find.byType(StyledVerticalDivider)),
-            tester.getSize(find.byType(VerticalDivider)),
-          );
-          final Decoration decoration = lineDecoration<StyledVerticalDivider>(
-            tester,
-          );
-          if (style == DividerLineStyle.solid) {
-            expect(
-              decoration,
-              solidVertical(theme.colorScheme.outlineVariant, 0),
-            );
-          } else {
-            final DottedDecoration dotted = decoration as DottedDecoration;
-            expect(dotted.strokeWidth, 0);
-            expect(dotted.color, theme.dividerColor);
-            expect(dotted.color, theme.colorScheme.outline);
-            expect(dotted.color, isNot(dividerSide.color));
-          }
-        }
-      });
-    }
-  });
 }

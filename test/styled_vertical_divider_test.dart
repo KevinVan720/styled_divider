@@ -81,15 +81,13 @@ void main() {
         dividerRect<StyledVerticalDivider>(tester),
         const Rect.fromLTWH(0, 0, 16, 100),
       );
-      // Unlike VerticalDivider (1.0), a hairline in Material 3 too, in
-      // VerticalDivider's Material 3 color.
       expect(
         lineRect<StyledVerticalDivider>(tester),
-        const Rect.fromLTWH(8, 0, 0, 100),
+        const Rect.fromLTWH(7.5, 0, 1, 100),
       );
       expect(
         lineDecoration<StyledVerticalDivider>(tester),
-        solidVertical(m3Theme.colorScheme.outlineVariant, 0),
+        solidVertical(m3Theme.colorScheme.outlineVariant, 1),
       );
     });
 
@@ -105,16 +103,14 @@ void main() {
         );
         expect(
           lineRect<StyledVerticalDivider>(tester),
-          const Rect.fromLTWH(8, 0, 0, 100),
+          const Rect.fromLTWH(8, 0, 0.5, 100),
         );
         expect(
           lineDecoration<StyledVerticalDivider>(tester),
           isDottedLine(
             linePosition: LinePosition.left,
-            // ThemeData.dividerColor (ColorScheme.outline), unlike the solid
-            // style and VerticalDivider (ColorScheme.outlineVariant).
-            color: m3Theme.dividerColor,
-            strokeWidth: 0,
+            color: m3Theme.colorScheme.outlineVariant,
+            strokeWidth: 1,
             dash: unitDash[style]!,
           ),
         );
@@ -381,32 +377,33 @@ void main() {
       }
     });
 
-    testWidgets(
-      'M3: solid uses ColorScheme.outlineVariant, patterned styles use '
-      'ThemeData.dividerColor',
-      (WidgetTester tester) async {
-        final ThemeData theme = ThemeData(
-          useMaterial3: true,
-          dividerColor: Colors.purple,
+    testWidgets('M3: ColorScheme.outlineVariant is used by every style', (
+      WidgetTester tester,
+    ) async {
+      final ThemeData theme = ThemeData(
+        useMaterial3: true,
+        dividerColor: Colors.purple,
+      );
+      for (final DividerLineStyle style in DividerLineStyle.values) {
+        await tester.pumpWidget(
+          hostVertical(StyledVerticalDivider(lineStyle: style), theme: theme),
         );
-        for (final DividerLineStyle style in DividerLineStyle.values) {
-          await tester.pumpWidget(
-            hostVertical(StyledVerticalDivider(lineStyle: style), theme: theme),
+        final Decoration decoration = lineDecoration<StyledVerticalDivider>(
+          tester,
+        );
+        if (style == DividerLineStyle.solid) {
+          expect(
+            decoration,
+            solidVertical(theme.colorScheme.outlineVariant, 1),
           );
-          final Decoration decoration = lineDecoration<StyledVerticalDivider>(
-            tester,
+        } else {
+          expect(
+            (decoration as DottedDecoration).color,
+            theme.colorScheme.outlineVariant,
           );
-          if (style == DividerLineStyle.solid) {
-            expect(
-              decoration,
-              solidVertical(theme.colorScheme.outlineVariant, 0),
-            );
-          } else {
-            expect((decoration as DottedDecoration).color, Colors.purple);
-          }
         }
-      },
-    );
+      }
+    });
 
     testWidgets('DividerThemeData.radius is used by the solid style', (
       WidgetTester tester,

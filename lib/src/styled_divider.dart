@@ -17,10 +17,8 @@ import 'divider_line_style.dart';
 /// vertically within it.
 ///
 /// Arguments that are null fall back to the ambient [DividerThemeData] (see
-/// [DividerTheme] and [ThemeData.dividerTheme]), and then to defaults. Unlike
-/// [Divider], the default [thickness] is 0.0 in Material 3 too, and the
-/// patterned styles have their own default [color]. With an explicit or themed
-/// thickness, a solid [StyledDivider] looks exactly like a [Divider] with the
+/// [DividerTheme] and [ThemeData.dividerTheme]), and then to the same defaults
+/// as [Divider]. A solid [StyledDivider] looks exactly like a [Divider] with the
 /// same arguments.
 ///
 /// ```dart
@@ -74,8 +72,8 @@ class StyledDivider extends StatelessWidget {
   /// with the thickness (see [DividerLineStyle]).
   ///
   /// If this is null, then [DividerThemeData.thickness] is used. If that is
-  /// also null, then this defaults to 0.0, also in Material 3 (where
-  /// [Divider] defaults to 1.0).
+  /// also null, then this defaults to 1.0 when [ThemeData.useMaterial3] is
+  /// true, and to 0.0 otherwise, like [Divider].
   final double? thickness;
 
   /// The amount of empty space to the leading edge of the divider (the left
@@ -95,13 +93,9 @@ class StyledDivider extends StatelessWidget {
   /// The color to use when painting the line.
   ///
   /// If this is null, then [DividerThemeData.color] is used. If that is also
-  /// null:
-  ///
-  ///  * [DividerLineStyle.solid] uses the same default as [Divider]:
-  ///    [ColorScheme.outlineVariant] when [ThemeData.useMaterial3] is true,
-  ///    and [ThemeData.dividerColor] otherwise.
-  ///  * The other styles use [ThemeData.dividerColor] (which defaults to
-  ///    [ColorScheme.outline] in Material 3).
+  /// null, then this defaults to [ColorScheme.outlineVariant] when
+  /// [ThemeData.useMaterial3] is true, and to [ThemeData.dividerColor]
+  /// otherwise, like [Divider].
   final Color? color;
 
   /// The pattern used to draw the line.
@@ -136,10 +130,8 @@ class StyledDivider extends StatelessWidget {
 /// horizontally within it.
 ///
 /// Arguments that are null fall back to the ambient [DividerThemeData] (see
-/// [DividerTheme] and [ThemeData.dividerTheme]), and then to defaults. Unlike
-/// [VerticalDivider], the default [thickness] is 0.0 in Material 3 too, and
-/// the patterned styles have their own default [color]. With an explicit or
-/// themed thickness, a solid [StyledVerticalDivider] looks exactly like a
+/// [DividerTheme] and [ThemeData.dividerTheme]), and then to the same defaults
+/// as [VerticalDivider]. A solid [StyledVerticalDivider] looks exactly like a
 /// [VerticalDivider] with the same arguments.
 ///
 /// ```dart
@@ -194,8 +186,8 @@ class StyledVerticalDivider extends StatelessWidget {
   /// with the thickness (see [DividerLineStyle]).
   ///
   /// If this is null, then [DividerThemeData.thickness] is used. If that is
-  /// also null, then this defaults to 0.0, also in Material 3 (where
-  /// [VerticalDivider] defaults to 1.0).
+  /// also null, then this defaults to 1.0 when [ThemeData.useMaterial3] is
+  /// true, and to 0.0 otherwise, like [VerticalDivider].
   final double? thickness;
 
   /// The amount of empty space on top of the divider.
@@ -213,13 +205,9 @@ class StyledVerticalDivider extends StatelessWidget {
   /// The color to use when painting the line.
   ///
   /// If this is null, then [DividerThemeData.color] is used. If that is also
-  /// null:
-  ///
-  ///  * [DividerLineStyle.solid] uses the same default as [VerticalDivider]:
-  ///    [ColorScheme.outlineVariant] when [ThemeData.useMaterial3] is true,
-  ///    and [ThemeData.dividerColor] otherwise.
-  ///  * The other styles use [ThemeData.dividerColor] (which defaults to
-  ///    [ColorScheme.outline] in Material 3).
+  /// null, then this defaults to [ColorScheme.outlineVariant] when
+  /// [ThemeData.useMaterial3] is true, and to [ThemeData.dividerColor]
+  /// otherwise, like [VerticalDivider].
   final Color? color;
 
   /// The pattern used to draw the line.
@@ -256,11 +244,13 @@ Widget _buildDivider(
 }) {
   final DividerThemeData dividerTheme = DividerTheme.of(context);
   final double effectiveExtent = extent ?? dividerTheme.space ?? 16.0;
-  // Unlike Divider, the default is a hairline in Material 3 too.
-  final double effectiveThickness = thickness ?? dividerTheme.thickness ?? 0.0;
+  final double effectiveThickness =
+      thickness ??
+      dividerTheme.thickness ??
+      (Theme.of(context).useMaterial3 ? 1.0 : 0.0);
   final double effectiveIndent = indent ?? dividerTheme.indent ?? 0.0;
   final double effectiveEndIndent = endIndent ?? dividerTheme.endIndent ?? 0.0;
-  // The solid style resolves its color exactly like Divider: color, then
+  // This resolves the color exactly like Divider: color, then
   // DividerThemeData.color, then the Material 2 or Material 3 default.
   final BorderSide side = Divider.createBorderSide(
     context,
@@ -312,9 +302,7 @@ Widget _buildDivider(
       decoration: DottedDecoration(
         shape: Shape.line,
         linePosition: horizontal ? LinePosition.bottom : LinePosition.left,
-        // The patterned styles fall back to ThemeData.dividerColor, also in
-        // Material 3 (where Divider uses ColorScheme.outlineVariant).
-        color: color ?? dividerTheme.color ?? Theme.of(context).dividerColor,
+        color: side.color,
         strokeWidth: effectiveThickness,
         dash: _dashPattern(lineStyle, effectiveThickness),
       ),
