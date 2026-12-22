@@ -1,6 +1,11 @@
 # styled_divider
 
-Divider widgets with different line styles: solid, dotted, dashed and dash-dotted.
+[![pub package](https://img.shields.io/pub/v/styled_divider.svg)](https://pub.dev/packages/styled_divider)
+[![CI](https://github.com/KevinVan720/styled_divider/actions/workflows/ci.yml/badge.svg)](https://github.com/KevinVan720/styled_divider/actions/workflows/ci.yml)
+
+Flutter's `Divider` and `VerticalDivider` with solid, dotted, dashed and dash-dotted lines.
+
+![The solid, dotted, dashed and dash-dotted line styles](https://raw.githubusercontent.com/KevinVan720/styled_divider/main/screenshots/line_styles.png)
 
 ## Which version to use
 
@@ -9,43 +14,75 @@ Divider widgets with different line styles: solid, dotted, dashed and dash-dotte
 | `package:material_ui/material_ui.dart` (Flutter 3.47 or later) | `styled_divider: ^2.0.0` |
 | `package:flutter/material.dart` | `styled_divider: ^1.0.6` |
 
-The two libraries have separate themes, so with the wrong version the dividers do not use the theme
-of your app.
+The two libraries have separate themes, so with the wrong version the dividers do not use the theme of your app.
 
-## Getting Started
+## Getting started
 
-Use the `StyledDivider` and `StyledVerticalDivider` widgets.
+Replace a `Divider` with a `StyledDivider`, and pick a `lineStyle`:
 
 ```dart
-const divider = StyledDivider(
-  color: Colors.green,
-  height: 50,
-  thickness: 2,
-  lineStyle: DividerLineStyle.dotted,
-  indent: 20,
-  endIndent: 20,
-);
+import 'package:styled_divider/styled_divider.dart';
 
-const verticalDivider = StyledVerticalDivider(
-  color: Colors.green,
-  width: 50,
-  thickness: 2,
-  lineStyle: DividerLineStyle.dotted,
-  indent: 20,
-  endIndent: 20,
-);
+const StyledDivider(lineStyle: DividerLineStyle.dashed)
 ```
 
-The interface is exactly like the built-in `Divider` (and `VerticalDivider`) widget except for the
-`lineStyle` parameter (there is no `radius` parameter). Like the built-in dividers, values that are
-not given come from the ambient `DividerTheme` / `ThemeData.dividerTheme`.
+Use a `StyledVerticalDivider` instead of a `VerticalDivider`. It fills the height of its parent, for example of an `IntrinsicHeight` around a `Row`:
 
-The defaults are the same as the ones of the built-in dividers.
+```dart
+IntrinsicHeight(
+  child: Row(
+    children: [
+      const Text('128 posts'),
+      const StyledVerticalDivider(lineStyle: DividerLineStyle.dotted),
+      const Text('312 following'),
+    ],
+  ),
+)
+```
 
-Currently, only four line styles are supported:
-- `DividerLineStyle.solid`
-- `DividerLineStyle.dotted`
-- `DividerLineStyle.dashed`
-- `DividerLineStyle.dashdotted`
+| Dotted and dashed | Vertical |
+| --- | --- |
+| ![Dotted and dashed dividers in a receipt](https://raw.githubusercontent.com/KevinVan720/styled_divider/main/screenshots/receipt.png) | ![Vertical dividers between three numbers](https://raw.githubusercontent.com/KevinVan720/styled_divider/main/screenshots/vertical.png) |
 
-The dashes and gaps scale with the `thickness` of the line.
+## Line styles
+
+| `DividerLineStyle` | Line | Gap |
+| --- | --- | --- |
+| `solid` (default) | continuous, exactly like `Divider` | |
+| `dotted` | square dots | as long as a dot |
+| `dashed` | dashes, 5 times as long as the line is thick | 2 times |
+| `dashdotted` | dashes, 3 times as long as the line is thick, and square dots | as long as a dot |
+
+The dashes and gaps scale with the `thickness`, and are at least one logical pixel long.
+
+## Size, color and theme
+
+The other parameters are the ones of the built-in dividers:
+
+```dart
+const StyledDivider(
+  lineStyle: DividerLineStyle.dotted,
+  color: Colors.green,
+  thickness: 2,
+  height: 50, // `width` for a StyledVerticalDivider
+  indent: 20,
+  endIndent: 20,
+)
+```
+
+Values that you leave out come from the ambient `DividerTheme` or `ThemeData.dividerTheme`, and then from the same defaults as the built-in dividers. To change all dividers of your app, set the theme:
+
+```dart
+MaterialApp(
+  theme: ThemeData(
+    dividerTheme: const DividerThemeData(thickness: 2, space: 24),
+  ),
+)
+```
+
+There is no `radius` parameter. Solid lines use the `radius` of the `DividerThemeData`.
+
+## More
+
+* The [example](https://github.com/KevinVan720/styled_divider/tree/main/example) shows all of this, with a playground to try the parameters.
+* Issues and pull requests are welcome on [GitHub](https://github.com/KevinVan720/styled_divider/issues).
