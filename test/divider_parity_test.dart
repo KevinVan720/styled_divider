@@ -2,9 +2,9 @@
 // VerticalDivider given the same arguments, and that the other styles use the
 // same layout, thickness and color.
 
-import 'package:dotted_decoration/dotted_decoration.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:styled_divider/src/dashed_line_decoration.dart';
 import 'package:styled_divider/styled_divider.dart';
 
 import 'test_utils.dart';
@@ -171,9 +171,9 @@ void main() {
             expect(tester.takeException(), isNull);
             final Rect patternedBox = tester.getRect(find.byKey(styledKey));
             expect(patternedBox.size, dividerBox.size, reason: '$p $style');
-            final DottedDecoration decoration =
+            final DashedLineDecoration decoration =
                 tester.widget<DecoratedBox>(styledLine).decoration
-                    as DottedDecoration;
+                    as DashedLineDecoration;
             final BorderSide side = (expected.border! as Border).bottom;
             expect(decoration.color, side.color, reason: '$p $style');
             expect(decoration.strokeWidth, side.width, reason: '$p $style');
@@ -286,9 +286,9 @@ void main() {
             expect(tester.takeException(), isNull);
             final Rect patternedBox = tester.getRect(find.byKey(styledKey));
             expect(patternedBox.size, dividerBox.size, reason: '$p $style');
-            final DottedDecoration decoration =
+            final DashedLineDecoration decoration =
                 tester.widget<DecoratedBox>(styledLine).decoration
-                    as DottedDecoration;
+                    as DashedLineDecoration;
             final BorderSide side = (expected.border! as Border).left;
             expect(decoration.color, side.color, reason: '$p $style');
             expect(decoration.strokeWidth, side.width, reason: '$p $style');

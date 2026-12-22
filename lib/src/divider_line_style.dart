@@ -9,6 +9,8 @@ library;
 /// a minimum unit of one logical pixel) and rounded to whole logical pixels,
 /// so thicker lines have proportionally longer dashes. The pattern starts at
 /// the left (horizontal) or top (vertical) end of the line.
+///
+/// Use [StyledDivider.dashPattern] for other patterns.
 enum DividerLineStyle {
   /// A continuous line, drawn like Flutter's [Divider] and
   /// [VerticalDivider].

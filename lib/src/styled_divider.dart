@@ -1,17 +1,17 @@
 import 'dart:math' as math;
 
-import 'package:dotted_decoration/dotted_decoration.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'dashed_line_decoration.dart';
 import 'divider_line_style.dart';
 
 /// A thin horizontal line drawn in a [DividerLineStyle], with padding on
 /// either side.
 ///
 /// This widget takes the same arguments as Flutter's [Divider], plus
-/// [lineStyle]. The other styles use the same size and thickness as
-/// [DividerLineStyle.solid] (the default), but draw the line as dots or
-/// dashes.
+/// [lineStyle] and [dashPattern]. The other styles use the same size and
+/// thickness as [DividerLineStyle.solid] (the default), but draw the line as
+/// dots or dashes.
 ///
 /// The box's total height is controlled by [height]. The line is centered
 /// vertically within it.
@@ -49,6 +49,7 @@ class StyledDivider extends StatelessWidget {
     this.endIndent,
     this.color,
     this.lineStyle = DividerLineStyle.solid,
+    this.dashPattern,
   }) : assert(height == null || height >= 0.0),
        assert(thickness == null || thickness >= 0.0),
        assert(indent == null || indent >= 0.0),
@@ -100,8 +101,22 @@ class StyledDivider extends StatelessWidget {
 
   /// The pattern used to draw the line.
   ///
-  /// Defaults to [DividerLineStyle.solid].
+  /// Defaults to [DividerLineStyle.solid]. Use [dashPattern] for other patterns.
   final DividerLineStyle lineStyle;
+
+  /// The lengths of the dashes and gaps of a custom pattern, in logical pixels.
+  ///
+  /// The first value is the length of a dash, the second one the length of the
+  /// gap after it, and so on. The pattern starts at the left end of the line and
+  /// is repeated until the other end. For example, `[8, 4]` draws dashes of 8
+  /// pixels with gaps of 4 pixels, and `[8]` uses the same length for both.
+  ///
+  /// The lengths must not be negative, and at least one of them must be larger
+  /// than zero. Unlike the patterns of a [DividerLineStyle], they do not scale
+  /// with the [thickness].
+  ///
+  /// If this is not null, [lineStyle] is not used.
+  final List<double>? dashPattern;
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +129,7 @@ class StyledDivider extends StatelessWidget {
       endIndent: endIndent,
       color: color,
       lineStyle: lineStyle,
+      dashPattern: dashPattern,
     );
   }
 }
@@ -122,9 +138,9 @@ class StyledDivider extends StatelessWidget {
 /// side.
 ///
 /// This widget takes the same arguments as Flutter's [VerticalDivider], plus
-/// [lineStyle]. The other styles use the same size and thickness as
-/// [DividerLineStyle.solid] (the default), but draw the line as dots or
-/// dashes.
+/// [lineStyle] and [dashPattern]. The other styles use the same size and
+/// thickness as [DividerLineStyle.solid] (the default), but draw the line as
+/// dots or dashes.
 ///
 /// The box's total width is controlled by [width]. The line is centered
 /// horizontally within it.
@@ -163,6 +179,7 @@ class StyledVerticalDivider extends StatelessWidget {
     this.endIndent,
     this.color,
     this.lineStyle = DividerLineStyle.solid,
+    this.dashPattern,
   }) : assert(width == null || width >= 0.0),
        assert(thickness == null || thickness >= 0.0),
        assert(indent == null || indent >= 0.0),
@@ -212,8 +229,22 @@ class StyledVerticalDivider extends StatelessWidget {
 
   /// The pattern used to draw the line.
   ///
-  /// Defaults to [DividerLineStyle.solid].
+  /// Defaults to [DividerLineStyle.solid]. Use [dashPattern] for other patterns.
   final DividerLineStyle lineStyle;
+
+  /// The lengths of the dashes and gaps of a custom pattern, in logical pixels.
+  ///
+  /// The first value is the length of a dash, the second one the length of the
+  /// gap after it, and so on. The pattern starts at the top end of the line and
+  /// is repeated until the other end. For example, `[8, 4]` draws dashes of 8
+  /// pixels with gaps of 4 pixels, and `[8]` uses the same length for both.
+  ///
+  /// The lengths must not be negative, and at least one of them must be larger
+  /// than zero. Unlike the patterns of a [DividerLineStyle], they do not scale
+  /// with the [thickness].
+  ///
+  /// If this is not null, [lineStyle] is not used.
+  final List<double>? dashPattern;
 
   @override
   Widget build(BuildContext context) {
@@ -226,6 +257,7 @@ class StyledVerticalDivider extends StatelessWidget {
       endIndent: endIndent,
       color: color,
       lineStyle: lineStyle,
+      dashPattern: dashPattern,
     );
   }
 }
@@ -241,7 +273,13 @@ Widget _buildDivider(
   required double? endIndent,
   required Color? color,
   required DividerLineStyle lineStyle,
+  required List<double>? dashPattern,
 }) {
+  assert(
+    dashPattern == null || DashedLineDecoration.isValidPattern(dashPattern),
+    'The lengths of the dashPattern must not be negative, and at least one of '
+    'them must be larger than zero: $dashPattern',
+  );
   final DividerThemeData dividerTheme = DividerTheme.of(context);
   final double effectiveExtent = extent ?? dividerTheme.space ?? 16.0;
   final double effectiveThickness =
@@ -271,7 +309,7 @@ Widget _buildDivider(
       : EdgeInsets.only(top: effectiveIndent, bottom: effectiveEndIndent);
 
   final Widget line;
-  if (lineStyle == DividerLineStyle.solid) {
+  if (dashPattern == null && lineStyle == DividerLineStyle.solid) {
     line = Container(
       width: horizontal ? null : effectiveThickness,
       height: horizontal ? effectiveThickness : null,
@@ -286,7 +324,7 @@ Widget _buildDivider(
       ),
     );
   } else {
-    // DottedDecoration strokes the line along one edge of its box, and the
+    // DashedLineDecoration strokes the line along one edge of its box, and the
     // stroke is centered on that edge. To center the line in the divider like
     // the solid style, the box is half as thick as the line and is followed by
     // a margin of the other half, so that the stroked edge is the center line.
@@ -299,12 +337,11 @@ Widget _buildDivider(
           (horizontal
               ? EdgeInsets.only(bottom: half)
               : EdgeInsets.only(left: half)),
-      decoration: DottedDecoration(
-        shape: Shape.line,
-        linePosition: horizontal ? LinePosition.bottom : LinePosition.left,
+      decoration: DashedLineDecoration(
+        axis: axis,
         color: side.color,
         strokeWidth: effectiveThickness,
-        dash: _dashPattern(lineStyle, effectiveThickness),
+        pattern: dashPattern ?? _stylePattern(lineStyle, effectiveThickness),
       ),
     );
   }
@@ -321,7 +358,7 @@ Widget _buildDivider(
 ///
 /// The pattern is expressed in units of the line's thickness (at least one
 /// logical pixel), rounded to whole logical pixels.
-List<int> _dashPattern(DividerLineStyle lineStyle, double thickness) {
+List<double> _stylePattern(DividerLineStyle lineStyle, double thickness) {
   final List<int> units = switch (lineStyle) {
     DividerLineStyle.solid => const <int>[1],
     DividerLineStyle.dotted => const <int>[1, 1],
@@ -329,5 +366,7 @@ List<int> _dashPattern(DividerLineStyle lineStyle, double thickness) {
     DividerLineStyle.dashdotted => const <int>[3, 1, 1, 1],
   };
   final double unit = math.max(thickness, 1.0);
-  return <int>[for (final int length in units) (length * unit).round()];
+  return <double>[
+    for (final int length in units) (length * unit).roundToDouble(),
+  ];
 }

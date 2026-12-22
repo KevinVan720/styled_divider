@@ -1,8 +1,8 @@
 import 'dart:ui' show PathMetric;
 
-import 'package:dotted_decoration/dotted_decoration.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:styled_divider/src/dashed_line_decoration.dart';
 import 'package:styled_divider/styled_divider.dart';
 
 /// A Material 2 theme.
@@ -123,24 +123,22 @@ BoxDecoration solidVertical(
   );
 }
 
-/// Matches a [DottedDecoration] that draws a single line.
-Matcher isDottedLine({
-  required LinePosition linePosition,
+/// Matches a [DashedLineDecoration] with the given properties.
+Matcher isDashedLine({
+  required Axis axis,
   required Color color,
   required double strokeWidth,
-  required List<int> dash,
+  required List<num> pattern,
 }) {
-  return isA<DottedDecoration>()
-      .having((DottedDecoration d) => d.shape, 'shape', Shape.line)
+  return isA<DashedLineDecoration>()
+      .having((DashedLineDecoration d) => d.axis, 'axis', axis)
+      .having((DashedLineDecoration d) => d.color, 'color', color)
       .having(
-        (DottedDecoration d) => d.linePosition,
-        'linePosition',
-        linePosition,
+        (DashedLineDecoration d) => d.strokeWidth,
+        'strokeWidth',
+        strokeWidth,
       )
-      .having((DottedDecoration d) => d.color, 'color', color)
-      .having((DottedDecoration d) => d.strokeWidth, 'strokeWidth', strokeWidth)
-      .having((DottedDecoration d) => d.dash, 'dash', dash)
-      .having((DottedDecoration d) => d.borderRadius, 'borderRadius', isNull);
+      .having((DashedLineDecoration d) => d.pattern, 'pattern', pattern);
 }
 
 /// A painted dash: where it starts (in the local coordinates of the line's

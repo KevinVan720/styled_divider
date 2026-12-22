@@ -49,14 +49,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.8"
-  dotted_decoration:
-    dependency: "direct main"
-    description:
-      name: dotted_decoration
-      sha256: "764dbca7467d74c8ba2b359438dc0ed4bd836f48b224f7eae251b027d2d393d1"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.0.0"
   fake_async:
     dependency: transitive
     description:

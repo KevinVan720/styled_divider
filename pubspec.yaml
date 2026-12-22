@@ -2,7 +2,7 @@ name: styled_divider
 description: Drop-in replacements for Flutter's Divider and VerticalDivider that draw solid, dotted, dashed or dash-dotted lines and follow the DividerTheme.
 repository: https://github.com/KevinVan720/styled_divider
 issue_tracker: https://github.com/KevinVan720/styled_divider/issues
-version: 2.0.1
+version: 2.1.0
 topics:
   - divider
   - ui
@@ -22,7 +22,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  dotted_decoration: ^3.0.0
   material_ui: ^1.4.0
 
 dev_dependencies:
