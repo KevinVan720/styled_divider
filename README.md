@@ -3,7 +3,7 @@
 [![pub package](https://img.shields.io/pub/v/styled_divider.svg)](https://pub.dev/packages/styled_divider)
 [![CI](https://github.com/KevinVan720/styled_divider/actions/workflows/ci.yml/badge.svg)](https://github.com/KevinVan720/styled_divider/actions/workflows/ci.yml)
 
-Flutter's `Divider` and `VerticalDivider` with solid, dotted, dashed and dash-dotted lines.
+Flutter's `Divider` and `VerticalDivider` with solid, dotted, dashed and dash-dotted lines, or your own dash pattern.
 
 ![The solid, dotted, dashed and dash-dotted line styles](https://raw.githubusercontent.com/KevinVan720/styled_divider/main/screenshots/line_styles.png)
 
@@ -54,6 +54,20 @@ IntrinsicHeight(
 | `dashdotted` | dashes, 3 times as long as the line is thick, and square dots | as long as a dot |
 
 The dashes and gaps scale with the `thickness`, and are at least one logical pixel long.
+
+### Custom patterns
+
+Set `dashPattern` to choose the lengths yourself. They are in logical pixels and do not scale with the `thickness`:
+
+```dart
+// Dashes of 8 pixels with gaps of 4 pixels.
+const StyledDivider(dashPattern: [8, 4])
+
+// A long dash, a gap, a short dash and a gap.
+const StyledDivider(dashPattern: [16, 4, 2, 4])
+```
+
+The `lineStyle` is not used if there is a `dashPattern`.
 
 ## Size, color and theme
 

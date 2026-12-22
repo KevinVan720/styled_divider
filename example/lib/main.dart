@@ -36,6 +36,7 @@ class GalleryPage extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             children: const [
               Example(title: 'Line styles', child: LineStylesExample()),
+              Example(title: 'Custom patterns', child: PatternsExample()),
               Example(title: 'Receipt', child: ReceiptExample()),
               Example(title: 'Vertical', child: VerticalExample()),
               Example(title: 'DividerTheme', child: ThemeExample()),
@@ -90,6 +91,44 @@ class LineStylesExample extends StatelessWidget {
               Expanded(
                 child: StyledDivider(
                   lineStyle: lineStyle,
+                  thickness: 2,
+                  height: 32,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+/// Lines with a [StyledDivider.dashPattern], in logical pixels.
+class PatternsExample extends StatelessWidget {
+  const PatternsExample({super.key});
+
+  static const List<List<double>> _patterns = [
+    [12, 4],
+    [2, 6],
+    [16, 4, 2, 4],
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+
+    return Column(
+      children: [
+        for (final pattern in _patterns)
+          Row(
+            children: [
+              SizedBox(
+                width: 100,
+                child: Text(pattern.map((length) => length.round()).join(', ')),
+              ),
+              Expanded(
+                child: StyledDivider(
+                  dashPattern: pattern,
                   thickness: 2,
                   height: 32,
                   color: color,

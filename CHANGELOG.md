@@ -43,3 +43,8 @@ Breaking changes:
 ## [2.0.1] - 12.22.2026
 
 - New README with pictures, and a new example. The package itself did not change.
+
+## [2.1.0] - 12.22.2026
+
+- Add `dashPattern` to `StyledDivider` and `StyledVerticalDivider`, for lines with your own dash and gap lengths. For example, `dashPattern: [8, 4]` draws dashes of 8 pixels with gaps of 4 pixels.
+- The package now draws the lines itself and no longer depends on `dotted_decoration`. The existing line styles look the same.

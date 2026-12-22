@@ -1,6 +1,6 @@
-import 'package:dotted_decoration/dotted_decoration.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:styled_divider/src/dashed_line_decoration.dart';
 import 'package:styled_divider/styled_divider.dart';
 
 import 'test_utils.dart';
@@ -63,11 +63,11 @@ void main() {
         );
         expect(
           lineDecoration<StyledDivider>(tester),
-          isDottedLine(
-            linePosition: LinePosition.bottom,
+          isDashedLine(
+            axis: Axis.horizontal,
             color: m2Theme.dividerColor,
             strokeWidth: 0,
-            dash: unitDash[style]!,
+            pattern: unitDash[style]!,
           ),
         );
       });
@@ -110,11 +110,11 @@ void main() {
         );
         expect(
           lineDecoration<StyledDivider>(tester),
-          isDottedLine(
-            linePosition: LinePosition.bottom,
+          isDashedLine(
+            axis: Axis.horizontal,
             color: m3Theme.colorScheme.outlineVariant,
             strokeWidth: 1,
-            dash: unitDash[style]!,
+            pattern: unitDash[style]!,
           ),
         );
       });
@@ -190,11 +190,11 @@ void main() {
       tester
           .widget<DecoratedBox>(lineOf(find.byType(StyledDivider).last))
           .decoration,
-      isDottedLine(
-        linePosition: LinePosition.bottom,
+      isDashedLine(
+        axis: Axis.horizontal,
         color: theme.colorScheme.outlineVariant,
         strokeWidth: 1,
-        dash: const <int>[1, 1],
+        pattern: const <int>[1, 1],
       ),
     );
   });
@@ -254,11 +254,11 @@ void main() {
         );
         expect(
           lineDecoration<StyledDivider>(tester),
-          isDottedLine(
-            linePosition: LinePosition.bottom,
+          isDashedLine(
+            axis: Axis.horizontal,
             color: Colors.green,
             strokeWidth: 4,
-            dash: <int>[for (final int e in unitDash[style]!) e * 4],
+            pattern: <int>[for (final int e in unitDash[style]!) e * 4],
           ),
         );
 
@@ -289,7 +289,7 @@ void main() {
         ),
       );
       expect(
-        (lineDecoration<StyledDivider>(tester) as DottedDecoration).dash,
+        (lineDecoration<StyledDivider>(tester) as DashedLineDecoration).pattern,
         <int>[8, 3],
       );
     });
@@ -307,7 +307,9 @@ void main() {
           ),
         );
         expect(
-          (lineDecoration<StyledDivider>(tester) as DottedDecoration).dash,
+          (lineDecoration<StyledDivider>(
+            tester,
+          ) as DashedLineDecoration).pattern,
           <int>[3, 1, 1, 1],
         );
       }
@@ -484,11 +486,11 @@ void main() {
             expect(rect.height, 1.5);
             expect(
               decoration,
-              isDottedLine(
-                linePosition: LinePosition.bottom,
+              isDashedLine(
+                axis: Axis.horizontal,
                 color: Colors.red,
                 strokeWidth: 3,
-                dash: <int>[for (final int e in unitDash[style]!) e * 3],
+                pattern: <int>[for (final int e in unitDash[style]!) e * 3],
               ),
             );
           }
@@ -521,7 +523,7 @@ void main() {
           if (style == DividerLineStyle.solid) {
             expect(decoration, solidHorizontal(Colors.blue, 2));
           } else {
-            expect((decoration as DottedDecoration).color, Colors.blue);
+            expect((decoration as DashedLineDecoration).color, Colors.blue);
           }
         }
       });
@@ -552,7 +554,7 @@ void main() {
           if (style == DividerLineStyle.solid) {
             expect(decoration, solidHorizontal(Colors.green, 2));
           } else {
-            expect((decoration as DottedDecoration).color, Colors.green);
+            expect((decoration as DashedLineDecoration).color, Colors.green);
             expect(decoration.strokeWidth, 2);
           }
         }
@@ -573,7 +575,7 @@ void main() {
         if (style == DividerLineStyle.solid) {
           expect(decoration, solidHorizontal(Colors.purple, 0));
         } else {
-          expect((decoration as DottedDecoration).color, Colors.purple);
+          expect((decoration as DashedLineDecoration).color, Colors.purple);
         }
       }
     });
@@ -597,7 +599,7 @@ void main() {
           );
         } else {
           expect(
-            (decoration as DottedDecoration).color,
+            (decoration as DashedLineDecoration).color,
             theme.colorScheme.outlineVariant,
           );
         }
@@ -663,10 +665,8 @@ void main() {
         );
         expect(tester.takeException(), isNull);
         expect(
-          (lineDecoration<StyledDivider>(
-            tester,
-          ) as DottedDecoration).borderRadius,
-          isNull,
+          lineDecoration<StyledDivider>(tester),
+          isA<DashedLineDecoration>(),
         );
       }
     });
@@ -691,7 +691,7 @@ void main() {
         if (style == DividerLineStyle.solid) {
           expect(decoration, solidHorizontal(Colors.orange, 2));
         } else {
-          expect((decoration as DottedDecoration).color, Colors.orange);
+          expect((decoration as DashedLineDecoration).color, Colors.orange);
         }
       }
     });
