@@ -609,24 +609,27 @@ void main() {
     testWidgets('DividerThemeData.radius is used by the solid style', (
       WidgetTester tester,
     ) async {
-      await tester.pumpWidget(
-        hostHorizontal(
-          const StyledDivider(thickness: 4),
-          theme: m3Theme.copyWith(
-            dividerTheme: const DividerThemeData(
-              radius: BorderRadius.all(Radius.circular(2)),
+      // The default is 1.
+      for (final double? thickness in <double?>[null, 4, 0.5]) {
+        await tester.pumpWidget(
+          hostHorizontal(
+            StyledDivider(thickness: thickness),
+            theme: m3Theme.copyWith(
+              dividerTheme: const DividerThemeData(
+                radius: BorderRadius.all(Radius.circular(2)),
+              ),
             ),
           ),
-        ),
-      );
-      expect(
-        lineDecoration<StyledDivider>(tester),
-        solidHorizontal(
-          m3Theme.colorScheme.outlineVariant,
-          4,
-          radius: const BorderRadius.all(Radius.circular(2)),
-        ),
-      );
+        );
+        expect(
+          lineDecoration<StyledDivider>(tester),
+          solidHorizontal(
+            m3Theme.colorScheme.outlineVariant,
+            thickness ?? 1,
+            radius: const BorderRadius.all(Radius.circular(2)),
+          ),
+        );
+      }
     });
 
     testWidgets('DividerThemeData.radius does not break hairlines', (
