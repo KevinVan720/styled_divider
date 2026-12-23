@@ -107,6 +107,18 @@ void main() {
     }
   });
 
+  testWidgets('a length can be zero, or less than a pixel', (
+    WidgetTester tester,
+  ) async {
+    List<Dash> dashes = await horizontalDashes(tester, <double>[8, 0, 2, 10]);
+    expect(dashes.map((Dash d) => d.start.dx), <double>[0, 8, 20, 28]);
+    expect(dashes.map((Dash d) => d.length), <double>[8, 2, 8, 2]);
+
+    dashes = await horizontalDashes(tester, <double>[0.5, 0.5], width: 2);
+    expect(dashes.map((Dash d) => d.start.dx), <double>[0, 1]);
+    expect(dashes.map((Dash d) => d.length), <double>[0.5, 0.5]);
+  });
+
   testWidgets('replaces the lineStyle, and nothing else', (
     WidgetTester tester,
   ) async {
